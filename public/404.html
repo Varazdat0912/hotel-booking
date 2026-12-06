@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>QuickStay</title>
+    <script>
+      // SPA routing: redirect all paths to index.html
+      var segments = location.pathname.split('/').filter(Boolean);
+      if (segments.length > 0 && segments[0] !== 'hotel-booking') {
+        location.pathname = '/hotel-booking/' + location.pathname;
+      }
+    </script>
+  </head>
+  <body>
+    <script>
+      window.location.replace('/hotel-booking/');
+    </script>
+  </body>
+</html>

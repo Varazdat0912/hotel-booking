@@ -11,7 +11,6 @@ const App = () => {
 
   return (
     <div>
-      <div style={{ color: 'red', padding: '20px' }}>DEBUG: App is rendering</div>
       {!isOwnerPath && <Navbar />}
       <div className="min-h-[70vh]">
         <Routes>
