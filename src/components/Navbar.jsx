@@ -6,8 +6,8 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Hotels", path: "/rooms" },
-    { name: "Experience" },
-    { name: "About" },
+    { name: "Experience", path: "" },
+    { name: "About", path: "" },
   ];
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -39,7 +39,7 @@ const Navbar = () => {
             ${isScrolled ? "bg-white/80 shadow-md text-gray-700 backdrop-blur-lg py-3 md:py-4" : "py-4 md:py-6"}`}
     >
       {/* Logo */}
-      <Link to="/">
+      <Link to="/" className="block">
         <img
           src={assets.logo}
           alt="logo"
@@ -50,9 +50,9 @@ const Navbar = () => {
       {/* Desktop Nav */}
       <div className="hidden md:flex items-center gap-4 lg:gap-8">
         {navLinks.map((link, i) => (
-          <a
+          <Link
             key={i}
-            href={link.path}
+            to={link.path || "#"}
             className={`group flex flex-col gap-0.5 
                         ${isScrolled ? "text-gray-700" : "text-white"}`}
           >
@@ -61,7 +61,7 @@ const Navbar = () => {
               className={`${isScrolled ? "bg-gray-700" : "bg-white"} h-0.5 w-0 group-hover:w-full 
                             transition-all duration-300`}
             />
-          </a>
+          </Link>
         ))}
         <button
           className={`border px-4 py-1 text-sm font-light rounded-full cursor-pointer 
@@ -111,9 +111,13 @@ const Navbar = () => {
         </button>
 
         {navLinks.map((link, i) => (
-          <a key={i} href={link.path} onClick={() => setIsMenuOpen(false)}>
+          <Link
+            key={i}
+            to={link.path || "#"}
+            onClick={() => setIsMenuOpen(false)}
+          >
             {link.name}
-          </a>
+          </Link>
         ))}
 
         <button className="border px-4 py-1 text-sm font-light rounded-full cursor-pointer transition-all">

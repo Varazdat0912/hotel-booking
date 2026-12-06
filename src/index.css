@@ -15,6 +15,12 @@
   font-family: Playfair !important;
 }
 
+/* Link styles for React Router */
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
