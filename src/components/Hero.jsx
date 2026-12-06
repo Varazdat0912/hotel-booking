@@ -1,6 +1,6 @@
 import React from 'react'
 import { assets, cities } from '../assets/assets'
-import heroImage from '../assets/heroImage.png'
+const heroImage = new URL('../assets/heroImage.png', import.meta.url).href
 
 const Hero = () => {
   return (
